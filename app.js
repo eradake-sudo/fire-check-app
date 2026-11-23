@@ -101,14 +101,7 @@ function init() {
   if (logo && !logo.complete) logo.addEventListener("load", captureLogo);
 
   document.getElementById("back-btn").addEventListener("click", showUnitSelect);
-  document.getElementById("next-open-btn").addEventListener("click", focusNextOpen);
-  document.getElementById("print-btn").addEventListener("click", () => window.print());
   document.getElementById("export-pdf-btn").addEventListener("click", exportPDF);
-  document.getElementById("export-json-btn").addEventListener("click", exportJSON);
-  document.getElementById("save-btn").addEventListener("click", () => {
-    const kept = saveDraft();
-    toast(kept ? "Draft saved on this device" : "Nothing to save yet");
-  });
   document.getElementById("clear-btn").addEventListener("click", clearForm);
   document.getElementById("completed-by").addEventListener("input", scheduleSave);
   document.getElementById("check-date").addEventListener("change", scheduleSave);
@@ -431,16 +424,6 @@ function updateProgress() {
     : `All ${buttons.length} checked${noteText}`;
 }
 
-function focusNextOpen() {
-  const button = document.querySelector("#checklist-content .check-btn:not(.checked)");
-  if (!button) {
-    toast("Every item is checked.");
-    return;
-  }
-  button.scrollIntoView({ behavior: "smooth", block: "center" });
-  button.focus();
-}
-
 function collectFormData() {
   const items = {};
   const ordered = [];
@@ -525,25 +508,6 @@ function clearForm() {
 function fileBase(data) {
   const name = (data.unitName || "check").replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "");
   return `Gillespie_${name}_${data.date || "undated"}`;
-}
-
-function downloadBlob(filename, blob) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
-
-function exportJSON() {
-  if (!currentUnit) {
-    toast("Select a unit first.");
-    return;
-  }
-  const data = collectFormData();
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  downloadBlob(`${fileBase(data)}.json`, blob);
-  toast("JSON downloaded");
 }
 
 function drawCheck(doc, x, y) {

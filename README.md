@@ -10,7 +10,7 @@ Checks stay on the device. There is no account and no server.
 2. Pick a unit. Engine 1, Engine 2, Truck 3, Tanker 1, Squad 1, Squad 2, the brush truck, and SCBA packs are on the list.
 3. Tap the box when an item is good. Use **Mark section good** when a whole block passes.
 4. Write a note on anything that needs attention.
-5. Sign, then **Export PDF**. **Print** works too.
+5. Sign, then **Export PDF**.
 6. Leave and come back on the same device. The draft is still there, including the signature. **Clear** deletes that draft.
 
 The name you type is remembered for the next unit. SCBA checks add one pack at a time. Tap **Next pack** for another, then **Done, sign**.
@@ -36,7 +36,7 @@ Item wording and the number of SCBA packs and bottles live in `data.js`. Leave t
 ## Files
 
 - `index.html` — page shell
-- `app.js` — checks, drafts, signature, PDF and JSON export
+- `app.js` — checks, drafts, signature, and PDF export
 - `data.js` — the department's checklist lines
 - `styles.css` — dark theme, phone layout, print layout
 - `logo.png` — Gillespie Fire Department mark

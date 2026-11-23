@@ -1,4 +1,4 @@
-const CACHE = 'gfd-checks-v1';
+const CACHE = 'gfd-checks-v2';
 const FILES = [
   './',
   './index.html',

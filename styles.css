@@ -164,11 +164,11 @@ h2 {
 }
 
 .checklist-view {
-  padding-bottom: 11rem;
+  padding-bottom: 7.5rem;
 }
 
 body.has-scba .checklist-view {
-  padding-bottom: 15rem;
+  padding-bottom: 11.5rem;
 }
 
 .checklist-header {

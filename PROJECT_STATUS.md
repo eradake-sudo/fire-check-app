@@ -1,7 +1,7 @@
 # Project Status — Gillespie Fire Apparatus Check App
 
 **Last updated:** 2026-11-23  
-**Goal:** Client-side web app for monthly apparatus and SCBA checklists. Dark theme, phone and tablet layout, drafts on the device, print, and PDF export.
+**Goal:** Client-side web app for monthly apparatus and SCBA checklists. Dark theme, phone and tablet layout, drafts on the device, and one PDF button.
 
 ## Current state
 
@@ -14,13 +14,10 @@ The app is a static page: `index.html`, `app.js`, `styles.css`, and `data.js`. C
 - One name field and one date field, in the checklist header
 - Date defaults to today. The name is remembered for the next unit
 - Progress line: how many items are checked, still open, and have notes
-- **Next open** jumps to the next unmarked item
 - Signature pad on a white canvas, included on the PDF
-- Drafts save automatically and from **Save draft**. Reopening a unit restores checks, notes, name, date, pack count, and the signature
+- Drafts save on their own. Reopening a unit restores checks, notes, name, date, pack count, and the signature
 - **Clear** deletes that unit's draft
-- Print layout
-- PDF export (letter size) with the department mark, summary counts, notes, and signature
-- JSON export
+- **Export PDF** is the only way to finish a check. The PDF is letter size, with the department mark, summary counts, notes, and signature
 - PDF library is stored in `vendor/` so export does not depend on a CDN
 - Service worker caches the page for offline use after the first online visit
 
@@ -40,5 +37,5 @@ Those need a place to store records. The check itself does not.
 
 - `index.html` — shell, unit list, checklist header, action bar
 - `styles.css` — dark theme, phone layout, print styles
-- `app.js` — interaction, signature, drafts, PDF and JSON
+- `app.js` — interaction, signature, drafts, and PDF export
 - `data.js` — checklist definitions and the shared SCBA lines
