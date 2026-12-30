@@ -1,15 +1,17 @@
 :root {
-  --bg: #0a0a0a;
-  --surface: #1a1a1a;
-  --surface-2: #141414;
+  --bg: #050505;
+  --surface: #111111;
+  --surface-2: #0c0c0c;
   --border: #2a2a2a;
   --text: #ffffff;
-  --text-muted: #a0a0a0;
-  --accent-red: #e11d48;
-  --accent-yellow: #facc15;
-  --yellow-hover: #eab308;
+  --text-muted: #7a7a7a;
+  --accent-red: #ff2d55;
+  --red-glow: rgba(255,45,85,0.4);
+  --accent-yellow: #ffd60a;
+  --yellow-hover: #e6c200;
+  --yellow-glow: rgba(255,214,10,0.45);
   --ok: #22c55e;
-  --radius: 10px;
+  --radius: 12px;
   color-scheme: dark;
 }
 
@@ -22,6 +24,7 @@
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
+  background-image: radial-gradient(ellipse 50% 25% at 50% 0%, rgba(255,45,85,0.15), transparent 55%);
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
@@ -39,41 +42,66 @@ textarea:focus-visible {
 }
 
 header {
-  background: var(--surface-2);
-  padding: 1rem 1.25rem 0.85rem;
+  background: linear-gradient(180deg, #0c0c0c 0%, #080808 100%);
+  padding: 1.1rem 1rem 0.9rem;
   border-bottom: 3px solid var(--accent-red);
+  box-shadow: 0 6px 24px rgba(255,45,85,0.2);
 }
 
-.header-content {
+.hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  max-width: 1100px;
+  text-align: center;
+  max-width: 420px;
   margin: 0 auto;
+  font-family: "Bebas Neue", Impact, sans-serif;
 }
 
-img.logo {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: block;
-  background: #0b0b0b;
-}
-
-h1 {
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.hero-top {
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 0.9;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
 }
 
-.subtitle {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-top: 0.15rem;
+.hero-logo-wrap {
+  margin: 0.4rem 0 0.35rem;
+  position: relative;
+}
+
+.hero-logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 16px;
+  background: radial-gradient(circle, rgba(255,45,85,0.35) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.logo {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  background: #0a0a0a;
+  border-radius: 14px;
+  border: 2px solid var(--accent-red);
+  box-shadow: 0 0 20px var(--red-glow), 0 4px 16px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.hero-bottom {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent-yellow);
+  text-shadow: 0 0 12px rgba(255,214,10,0.45);
 }
 
 main {
@@ -366,6 +394,7 @@ textarea:focus {
 .btn.primary {
   background: var(--accent-yellow);
   color: #111;
+  box-shadow: 0 2px 10px rgba(255,214,10,0.3);
 }
 
 .btn.primary:hover {
