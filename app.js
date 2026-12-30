@@ -106,7 +106,7 @@ function init() {
   document.getElementById("clear-btn").addEventListener("click", clearForm);
   document.getElementById("past-checks-btn").addEventListener("click", showPastChecks);
   document.getElementById("past-back-btn").addEventListener("click", showUnitSelect);
-  document.getElementById("unit-filter").addEventListener("change", renderPastList);
+  
   document.getElementById("completed-by").addEventListener("input", scheduleSave);
   document.getElementById("check-date").addEventListener("change", scheduleSave);
 
@@ -769,31 +769,38 @@ async function loadPastChecks() {
   }
 }
 
+let currentPastFilter = "";
+
 function populateUnitFilter() {
-  const select = document.getElementById("unit-filter");
-  const units = [...new Set(pastChecksCache.map(p => p.unit))].sort();
-  const current = select.value;
-  select.innerHTML = '<option value="">All units</option>' +
-    units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
-  if (units.includes(current)) select.value = current;
+  const bar = document.getElementById("unit-filter-bar");
+  if (!bar) return;
+  const units = [...new Set(pastChecksCache.map(p => p.unit).filter(Boolean))].sort();
+  bar.innerHTML = `<button type="button" class="unit-chip${currentPastFilter === "" ? " active" : ""}" data-unit="">All units</button>` +
+    units.map(u => `<button type="button" class="unit-chip${currentPastFilter === u ? " active" : ""}" data-unit="${escapeHtml(u)}">${escapeHtml(u)}</button>`).join("");
+  bar.querySelectorAll(".unit-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentPastFilter = btn.dataset.unit || "";
+      populateUnitFilter(); // refresh active state
+      renderPastList();
+    });
+  });
 }
 
 function renderPastList() {
   const listEl = document.getElementById("past-list");
-  const filter = document.getElementById("unit-filter").value;
-  const items = filter
-    ? pastChecksCache.filter(p => p.unit === filter)
+  const items = currentPastFilter
+    ? pastChecksCache.filter(p => p.unit === currentPastFilter)
     : pastChecksCache;
 
   if (!items.length) {
-    listEl.innerHTML = '<div class="empty">No completed checks found.</div>';
+    listEl.innerHTML = '<div class="empty">No completed checks found for this unit.</div>';
     return;
   }
 
   listEl.innerHTML = items.map(p => `
     <a class="past-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">
       <div class="past-item-info">
-        <div class="past-item-unit">${escapeHtml(p.unit)}</div>
+        <div class="past-item-unit">${escapeHtml(p.unit || "Unknown unit")}</div>
         <div class="past-item-meta">${formatDate(p.date)}</div>
       </div>
       <div class="past-item-open">Open →</div>

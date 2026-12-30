@@ -646,3 +646,26 @@ footer {
   font-size: 1rem;
   min-width: 180px;
 }
+
+.unit-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.unit-chip {
+  appearance: none;
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.unit-chip.active {
+  background: var(--accent-yellow);
+  color: #111;
+  border-color: var(--accent-yellow);
+}
