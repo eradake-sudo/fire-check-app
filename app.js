@@ -585,20 +585,27 @@ function saveToDrive() {
       timestamp: data.timestamp
     };
 
-    // Apps Script web apps commonly work best with no-cors + text/plain
+    // Try a normal CORS request first so we can read the real response.
+    // If the script is deployed as "Anyone", this usually works.
     fetch(DRIVE_SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",
+      mode: "cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     })
-      .then(() => {
-        toast("Saved to Drive (check the folder).");
+      .then(async (res) => {
+        const text = await res.text();
+        console.log("Drive response status:", res.status, "body:", text);
+        if (!res.ok) throw new Error("HTTP " + res.status + ": " + text.slice(0, 200));
+        let result;
+        try { result = JSON.parse(text); } catch (_) { result = { raw: text }; }
+        if (result.ok === false) throw new Error(result.error || "Script returned ok:false");
+        toast("Saved to Drive.");
         document.getElementById("save-state").textContent = "Saved to Drive";
       })
       .catch((err) => {
-        console.error(err);
-        toast("Could not reach Drive. Check connection and try again.");
+        console.error("Drive save error:", err);
+        toast("Drive save failed: " + (err.message || "unknown error"));
       })
       .finally(() => {
         button.disabled = false;
