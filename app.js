@@ -102,7 +102,6 @@ function init() {
   if (logo && !logo.complete) logo.addEventListener("load", captureLogo);
 
   document.getElementById("back-btn").addEventListener("click", showUnitSelect);
-  document.getElementById("export-pdf-btn").addEventListener("click", exportPDF);
   document.getElementById("save-drive-btn").addEventListener("click", saveToDrive);
   document.getElementById("clear-btn").addEventListener("click", clearForm);
   document.getElementById("completed-by").addEventListener("input", scheduleSave);
@@ -519,35 +518,6 @@ function drawCheck(doc, x, y) {
   doc.line(x + 1.6, y + 0.6, x + 3.4, y - 2.1);
 }
 
-function exportPDF() {
-  if (!currentUnit) {
-    toast("Select a unit first.");
-    return;
-  }
-  const button = document.getElementById("export-pdf-btn");
-  const original = button.textContent;
-  button.disabled = true;
-  button.textContent = "Making PDF…";
-  try {
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      toast("PDF library did not load. Reload and try again.");
-      return;
-    }
-    const data = collectFormData();
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "letter" });
-    buildPdfDocument(doc, data);
-    doc.save(`${fileBase(data)}.pdf`);
-    const openCount = data.ordered.filter((item) => !item.checked).length;
-    toast(openCount ? `PDF downloaded. ${openCount} still open.` : "PDF downloaded.");
-  } catch (error) {
-    console.error(error);
-    toast("PDF export failed. Try again.");
-  } finally {
-    button.disabled = false;
-    button.textContent = original;
-  }
-}
 
 
 function saveToDrive() {
@@ -620,7 +590,7 @@ function saveToDrive() {
 }
 
 function buildPdfDocument(doc, data) {
-  // Extracted PDF body from exportPDF so both Download and Save to Drive can use it.
+  // Builds the checklist PDF used by Save PDF to Drive.
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
   const margin = 14;
