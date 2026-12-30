@@ -113,6 +113,11 @@ function init() {
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+
+  // Open Past Checks directly when linked with ?view=past
+  if (new URLSearchParams(location.search).get("view") === "past") {
+    showPastChecks();
+  }
 }
 
 function captureLogo() {
