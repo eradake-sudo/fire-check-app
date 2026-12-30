@@ -104,6 +104,9 @@ function init() {
   document.getElementById("back-btn").addEventListener("click", showUnitSelect);
   document.getElementById("save-drive-btn").addEventListener("click", saveToDrive);
   document.getElementById("clear-btn").addEventListener("click", clearForm);
+  document.getElementById("past-checks-btn").addEventListener("click", showPastChecks);
+  document.getElementById("past-back-btn").addEventListener("click", showUnitSelect);
+  document.getElementById("unit-filter").addEventListener("change", renderPastList);
   document.getElementById("completed-by").addEventListener("input", scheduleSave);
   document.getElementById("check-date").addEventListener("change", scheduleSave);
 
@@ -738,3 +741,62 @@ function buildPdfDocument(doc, data) {
 
 
 document.addEventListener("DOMContentLoaded", init);
+
+let pastChecksCache = [];
+
+function showPastChecks() {
+  document.getElementById("unit-select").classList.add("hidden");
+  document.getElementById("checklist-view").classList.add("hidden");
+  document.getElementById("dock").classList.add("hidden");
+  document.getElementById("past-checks").classList.remove("hidden");
+  loadPastChecks();
+  window.scrollTo(0, 0);
+}
+
+async function loadPastChecks() {
+  const listEl = document.getElementById("past-list");
+  listEl.innerHTML = '<div class="empty">Loading past checks…</div>';
+  try {
+    const res = await fetch(DRIVE_SCRIPT_URL + "?action=list");
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error(data.error || "Unexpected response");
+    pastChecksCache = data;
+    populateUnitFilter();
+    renderPastList();
+  } catch (err) {
+    console.error(err);
+    listEl.innerHTML = '<div class="empty">Could not load past checks. Check the Apps Script deployment.</div>';
+  }
+}
+
+function populateUnitFilter() {
+  const select = document.getElementById("unit-filter");
+  const units = [...new Set(pastChecksCache.map(p => p.unit))].sort();
+  const current = select.value;
+  select.innerHTML = '<option value="">All units</option>' +
+    units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
+  if (units.includes(current)) select.value = current;
+}
+
+function renderPastList() {
+  const listEl = document.getElementById("past-list");
+  const filter = document.getElementById("unit-filter").value;
+  const items = filter
+    ? pastChecksCache.filter(p => p.unit === filter)
+    : pastChecksCache;
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty">No completed checks found.</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(p => `
+    <a class="past-item" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">
+      <div class="past-item-info">
+        <div class="past-item-unit">${escapeHtml(p.unit)}</div>
+        <div class="past-item-meta">${formatDate(p.date)}</div>
+      </div>
+      <div class="past-item-open">Open →</div>
+    </a>
+  `).join("");
+}
