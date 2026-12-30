@@ -197,16 +197,16 @@ function renderChecklist(data, packCount) {
   if (currentUnit === "scba") {
     scbaPackCount = packCount;
     for (let pack = 1; pack <= packCount; pack += 1) {
-      addSection(container, `SCBA pack ${pack}`, scbaItems, (index) => `pack-${pack}-${index}`);
+      addSection(container, `SCBA pack ${pack}`, scbaPackItems, (index) => `pack-${pack}-${index}`);
     }
     mountScbaControls();
   } else {
     scbaPackCount = 0;
     for (let pack = 0; pack < (data.scbaPacks || 0); pack += 1) {
-      addSection(container, `SCBA pack ${pack + 1}`, scbaItems, (index) => `pack-${pack}-${index}`);
+      addSection(container, `SCBA pack ${pack + 1}`, scbaPackItems, (index) => `pack-${pack}-${index}`);
     }
     for (let bottle = 0; bottle < (data.scbaBottles || 0); bottle += 1) {
-      addSection(container, `SCBA bottle ${bottle + 1}`, scbaItems, (index) => `bottle-${bottle}-${index}`);
+      addSection(container, `SCBA bottle ${bottle + 1}`, scbaBottleItems, (index) => `bottle-${bottle}-${index}`);
     }
   }
 

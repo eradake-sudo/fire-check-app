@@ -225,7 +225,7 @@ const checklists = {
   }
 };
 
-const scbaItems = [
+const scbaPackItems = [
   "Location of SCBA or bottle",
   "Pack record number",
   "Straps & pack condition good, ready for use",
@@ -233,6 +233,13 @@ const scbaItems = [
   "PASS function/alarm fully operational",
   "Mask condition good, ready for use",
   "Mask strap condition good, ready for use",
+  "Flow test date good",
+  "Tank pressure full",
+  "Tank test date good"
+];
+
+const scbaBottleItems = [
+  "Location of SCBA or bottle",
   "Flow test date good",
   "Tank pressure full",
   "Tank test date good"
