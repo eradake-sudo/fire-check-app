@@ -576,15 +576,13 @@ function saveToDrive() {
     const fileName = fileBase(data) + ".pdf";
 
     const payload = {
-      fileName,
+      filename: fileName,
+      pdf: pdfBase64,
       unit: data.unitName || currentUnit,
       unitId: currentUnit,
       completedBy: data.completedBy || "",
       date: data.date || "",
-      timestamp: data.timestamp,
-      pdfBase64,
-      items: data.items,
-      signature: data.signature || ""
+      timestamp: data.timestamp
     };
 
     // Apps Script web apps commonly work best with no-cors + text/plain
